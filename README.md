@@ -195,7 +195,7 @@ Notice that **configuration arguments**, which are declared with `#initialize_wi
 
 ### #3 Keyword arguments
 
-Both `#initialize` and `#call` take **keyword arguments**.
+Both `#initialize` and `#call` take **keyword arguments**. As with regular Ruby keywords, passing one you haven't declared raises an `ArgumentError`, so typos don't go unnoticed.
 
 ### #4 Readers
 

@@ -1,5 +1,8 @@
 # Unreleased
 
+* breaking changes
+  * `.new` and `#call` raise an `ArgumentError` when given arguments that weren't declared, instead of ignoring them
+
 ## 3.0.4 - 2026-12-26
 
 * Upgrades Ruby to 4.1

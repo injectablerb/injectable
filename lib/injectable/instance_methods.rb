@@ -3,6 +3,7 @@ module Injectable
     # Initialize the service with the dependencies injected
     def initialize(args = {})
       check_missing_arguments!(self.class.required_initialize_arguments, args)
+      check_unknown_arguments!(self.class.initialize_arguments.keys + self.class.dependencies.names, args)
       variables_for!(self.class.initialize_arguments, args)
       variables_from_dependencies!(args)
       super()
@@ -14,6 +15,7 @@ module Injectable
     def call(args = {})
       check_call_definition!
       check_missing_arguments!(self.class.required_call_arguments, args)
+      check_unknown_arguments!(self.class.call_arguments.keys, args)
       variables_for!(self.class.call_arguments, args)
       super()
     end
@@ -33,6 +35,13 @@ module Injectable
       return if missing.empty?
 
       raise ArgumentError, "missing keywords: #{missing.join(',')}"
+    end
+
+    def check_unknown_arguments!(allowed, args)
+      unknown = args.keys - allowed
+      return if unknown.empty?
+
+      raise ArgumentError, "unknown keywords: #{unknown.join(',')}"
     end
 
     def variables_for!(subject, args)

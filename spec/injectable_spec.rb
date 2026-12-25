@@ -497,6 +497,46 @@ describe Injectable do
     end
   end
 
+  context 'with unknown arguments' do
+    subject(:service) do
+      Class.new do
+        include Injectable
+
+        dependency(:db) { 'real db' }
+        initialize_with :mode, default: 'fast'
+        argument :limit, default: 10
+
+        def call
+          [db, mode, limit]
+        end
+      end
+    end
+
+    it 'rejects a misspelled argument in .call' do
+      expect { service.call(limt: 5) }.to raise_error ArgumentError, 'unknown keywords: limt'
+    end
+
+    it 'rejects a misspelled argument in #call' do
+      expect { service.new.call(limt: 5) }.to raise_error ArgumentError, 'unknown keywords: limt'
+    end
+
+    it 'rejects misspelled arguments and dependencies in .new' do
+      expect { service.new(mod: 'slow', dbb: 'fake') }.to raise_error ArgumentError, 'unknown keywords: mod,dbb'
+    end
+
+    it 'rejects #call arguments passed to .new' do
+      expect { service.new(limit: 5) }.to raise_error ArgumentError, 'unknown keywords: limit'
+    end
+
+    it 'accepts everything that was declared' do
+      expect(service.new(db: 'fake db', mode: 'slow').call(limit: 5)).to eq ['fake db', 'slow', 5]
+    end
+
+    it 'accepts arguments inherited from the parent' do
+      expect(Class.new(service).new(db: 'fake db', mode: 'slow').call(limit: 5)).to eq ['fake db', 'slow', 5]
+    end
+  end
+
   context 'with class inheritance' do
     let(:parent) do
       Class.new do
