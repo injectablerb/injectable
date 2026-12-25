@@ -4,6 +4,7 @@ source 'https://rubygems.org'
 gemspec
 
 gem 'bundler', '~> 4.1'
+gem 'lowtype', '~> 1.7'
 gem 'pry-byebug', '~> 3.12'
 gem 'rake', '~> 13.4'
 gem 'rspec', '~> 3.13'
