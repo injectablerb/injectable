@@ -595,6 +595,26 @@ describe Injectable do
       end
     end
 
+    context 'when an ancestor defines its own inherited hook' do
+      let(:tracked) { [] }
+      let(:tracker) do
+        list = tracked
+        Class.new do
+          define_singleton_method(:inherited) do |subclass|
+            super(subclass)
+            list << subclass
+          end
+        end
+      end
+      let(:service) { Class.new(tracker) { include Injectable } }
+
+      it 'still runs the hook for subclasses of the service' do
+        subclass = Class.new(service)
+
+        expect(tracked).to include subclass
+      end
+    end
+
     context 'with a sibling class' do
       subject { child.call(parent_arg: 'passed_arg') }
 

@@ -2,6 +2,7 @@
 
 * bug fixes
   * Dependencies declared in a subclass no longer leak into its parent and siblings
+  * Subclassing a service now runs any `inherited` hooks defined by its ancestors
 
 ## 3.0.4 - 2026-12-26
 
