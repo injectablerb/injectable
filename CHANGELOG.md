@@ -1,5 +1,8 @@
 # Unreleased
 
+* bug fixes
+  * Dependencies declared in a subclass no longer leak into its parent and siblings
+
 ## 3.0.4 - 2026-12-26
 
 * Upgrades Ruby to 4.1
