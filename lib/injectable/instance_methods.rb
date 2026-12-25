@@ -38,10 +38,15 @@ module Injectable
     end
 
     def check_unknown_arguments!(allowed, args)
-      unknown = args.keys - allowed
+      unknown = args.keys.reject { |key| allowed.include?(key) || indifferent_key?(key, allowed, args) }
       return if unknown.empty?
 
       raise ArgumentError, "unknown keywords: #{unknown.join(',')}"
+    end
+
+    # Rails' HashWithIndifferentAccess has string keys, but finds them by symbol too
+    def indifferent_key?(key, allowed, args)
+      key.is_a?(String) && allowed.include?(key.to_sym) && args.key?(key.to_sym)
     end
 
     def variables_for!(subject, args)

@@ -532,6 +532,40 @@ describe Injectable do
       expect(service.new(db: 'fake db', mode: 'slow').call(limit: 5)).to eq ['fake db', 'slow', 5]
     end
 
+    it 'rejects string keys, since they would be ignored' do
+      expect { service.call('limit' => 5) }.to raise_error ArgumentError, 'unknown keywords: limit'
+    end
+
+    context 'with a hash with indifferent access, like the one in Rails' do
+      let(:indifferent_hash) do
+        Class.new(Hash) do
+          def key?(key)
+            super(key.to_s)
+          end
+
+          def fetch(key, ...)
+            super(key.to_s, ...)
+          end
+        end
+      end
+
+      it 'accepts declared arguments' do
+        expect(service.call(indifferent_hash.new.merge!('limit' => 5))).to eq ['real db', 'fast', 5]
+      end
+
+      it 'rejects any other argument' do
+        expect { service.call(indifferent_hash.new.merge!('limt' => 5)) }
+          .to raise_error ArgumentError, 'unknown keywords: limt'
+      end
+    end
+
+    it 'rejects undeclared dependencies coming from depends_on' do
+      stub_const('Undeclared', Class.new { include Injectable })
+      service.dependency(:undeclared, depends_on: :db)
+
+      expect { service.new.undeclared }.to raise_error ArgumentError, 'unknown keywords: db'
+    end
+
     it 'accepts arguments inherited from the parent' do
       expect(Class.new(service).new(db: 'fake db', mode: 'slow').call(limit: 5)).to eq ['fake db', 'slow', 5]
     end

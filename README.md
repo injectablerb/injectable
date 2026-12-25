@@ -278,7 +278,7 @@ dependency :reporter, depends_on: :client
 dependency :mailer,   depends_on: %i[client reporter]
 ```
 
-Dependencies of dependencies will be passed as keyword arguments using the same name they were declared with. In the example above, `Injectable` will instantiate a `Mailer` class passing `{ client: client, reporter: reporter }` to `#initialize`.
+Dependencies of dependencies will be passed as keyword arguments using the same name they were declared with. In the example above, `Injectable` will instantiate a `Mailer` class passing `{ client: client, reporter: reporter }` to `#initialize`. If `Mailer` is an `Injectable` too, it has to declare both, or it raises an `ArgumentError`.
 
 If you have a dependency that is defined with a block which also depends_on other dependencies, you'll receive those as keyword arguments:
 
