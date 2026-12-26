@@ -5,7 +5,7 @@ require 'injectable/version'
 Gem::Specification.new do |spec|
   spec.name          = 'injectable'
   spec.version       = Injectable::VERSION
-  spec.authors       = %w[Papipo iovis jantequera amrocco rewritten]
+  spec.authors       = %w[Papipo iovis julitrows amrocco rewritten]
   spec.email         = %w[dev@rubiconmd.com]
 
   spec.summary       = 'A library to help you build nice service objects with dependency injection.'
