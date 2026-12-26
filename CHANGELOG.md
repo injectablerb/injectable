@@ -1,5 +1,12 @@
 # Unreleased
 
+## 3.0.4 - 2026-12-26
+
+* Upgrades Ruby to 4.1
+* Changes jantequera to julitrows in authors
+* Update direct dependencies: rubocop, rubocop-rspec
+* Update indirect dependencies
+
 ## 3.0.3 - 2026-11-22
 
 * Upgrades Ruby to 4.0.10 and bundler to 4.1
