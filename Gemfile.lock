@@ -67,8 +67,7 @@ GEM
       lint_roller (~> 1.1)
       rubocop (~> 1.92)
     ruby-progressbar (1.13.0)
-    simplecov (1.4.0)
-      prism (>= 1.5, < 3)
+    simplecov (1.3.3)
     simplecov-json (0.2.3)
       json
       simplecov
@@ -88,7 +87,7 @@ DEPENDENCIES
   rspec (~> 3.13)
   rubocop (~> 1.93)
   rubocop-rspec (~> 3.11)
-  simplecov (~> 1.4)
+  simplecov (~> 1.3.3)
   simplecov-json (~> 0.2)
 
 CHECKSUMS
@@ -122,7 +121,7 @@ CHECKSUMS
   rubocop-ast (1.54.0) sha256=11f7cadec54e593e905b1bb78f2b28bdd4b8e13b34cb82fe49c876e3dd5008c1
   rubocop-rspec (3.11.0) sha256=3be37ecf0330634f4e53e0491ed71424daf004e33120bb6c7c5e17d67267c091
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
-  simplecov (1.4.0) sha256=117ba07643c5f3a26faa127ef622740c0f07c07c11c132d53fc9c26512376bf4
+  simplecov (1.3.3) sha256=a24750402d426b580bcc84f65058b2e290bbc230b90122dbadc685af81a3a427
   simplecov-json (0.2.3) sha256=c63823b5dfc95c85ff4cb94251765f08a166bdd68098f259368cbfe738e281f7
   unicode-display_width (3.3.0) sha256=4b7aa66a4b11db50f6f7e98411215cd0dd10eaecb665d36eec5bcacb3fa0b613
   unicode-emoji (4.3.0) sha256=11c02fa73290378c066bb0562cd4c87d8e1b706fbbe0059ca12746a4244de8ce
