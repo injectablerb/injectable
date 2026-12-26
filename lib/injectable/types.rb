@@ -5,8 +5,11 @@
 begin
   gem 'lowtype', '~> 1.7'
   require 'lowtype'
+# Its spec runs in another process, which SimpleCov can't see
+# simplecov:disable
 rescue LoadError => e
   raise LoadError, "injectable/types needs `gem 'lowtype', '~> 1.7'` in your Gemfile (#{e.message})"
+  # simplecov:enable
 end
 
 # Defines `|` for every class, so `String | nil` works. LowType only loads it when included in a class.

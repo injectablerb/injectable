@@ -301,6 +301,13 @@ describe Injectable::TypeCheck do
     expect(Injectable.const_defined?(:Type, false)).to be false
   end
 
+  it 'explains what to install when LowType is missing' do
+    code = "def gem(*) = raise(Gem::LoadError, 'not in the bundle'); require 'injectable/types'"
+    output = IO.popen([RbConfig.ruby, '-Ilib', '-e', code], err: %i[child out], &:read)
+
+    expect(output).to include "injectable/types needs `gem 'lowtype', '~> 1.7'` in your Gemfile (not in the bundle)"
+  end
+
   it 'loads the rest of Injectable' do
     code = "require 'injectable/types'; Class.new { include Injectable; argument :limit, Integer | 10 }"
 
