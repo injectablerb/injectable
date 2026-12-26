@@ -197,6 +197,8 @@ Notice that **configuration arguments**, which are declared with `#initialize_wi
 
 Both `#initialize` and `#call` take **keyword arguments**. As with regular Ruby keywords, passing one you haven't declared raises an `ArgumentError`, so typos don't go unnoticed.
 
+Subclasses inherit the arguments their parent has when they are created. If you reopen the parent to declare more afterwards, existing subclasses won't know about them and will raise that same error.
+
 ### #4 Readers
 
 All `Injectable` macros define reader methods for you, that's why you define `#call` without arguments, because **you access everything you declare via reader methods**.

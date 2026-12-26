@@ -569,6 +569,29 @@ describe Injectable do
     it 'accepts arguments inherited from the parent' do
       expect(Class.new(service).new(db: 'fake db', mode: 'slow').call(limit: 5)).to eq ['fake db', 'slow', 5]
     end
+
+    context 'with a subclass that declares its own arguments' do
+      let(:child) do
+        Class.new(service) do
+          initialize_with :retries, default: 0
+          argument :offset, default: 0
+        end
+      end
+
+      it 'accepts both the inherited and its own' do
+        expect(child.new(mode: 'slow', retries: 3).call(limit: 5, offset: 20)).to eq ['real db', 'slow', 5]
+      end
+
+      it 'rejects any other argument' do
+        expect { child.call(limit: 5, ofset: 20) }.to raise_error ArgumentError, 'unknown keywords: ofset'
+      end
+
+      it "doesn't make the parent accept them" do
+        child
+
+        expect { service.call(offset: 20) }.to raise_error ArgumentError, 'unknown keywords: offset'
+      end
+    end
   end
 
   context 'with class inheritance' do
