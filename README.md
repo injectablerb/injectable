@@ -195,7 +195,9 @@ Notice that **configuration arguments**, which are declared with `#initialize_wi
 
 ### #3 Keyword arguments
 
-Both `#initialize` and `#call` take **keyword arguments**.
+Both `#initialize` and `#call` take **keyword arguments**. As with regular Ruby keywords, passing one you haven't declared raises an `ArgumentError`, so typos don't go unnoticed.
+
+Subclasses inherit the arguments their parent has when they are created. If you reopen the parent to declare more afterwards, existing subclasses won't know about them and will raise that same error.
 
 ### #4 Readers
 
@@ -278,7 +280,7 @@ dependency :reporter, depends_on: :client
 dependency :mailer,   depends_on: %i[client reporter]
 ```
 
-Dependencies of dependencies will be passed as keyword arguments using the same name they were declared with. In the example above, `Injectable` will instantiate a `Mailer` class passing `{ client: client, reporter: reporter }` to `#initialize`.
+Dependencies of dependencies will be passed as keyword arguments using the same name they were declared with. In the example above, `Injectable` will instantiate a `Mailer` class passing `{ client: client, reporter: reporter }` to `#initialize`. If `Mailer` is an `Injectable` too, it has to declare both, or it raises an `ArgumentError`.
 
 If you have a dependency that is defined with a block which also depends_on other dependencies, you'll receive those as keyword arguments:
 

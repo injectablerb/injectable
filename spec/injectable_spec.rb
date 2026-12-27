@@ -497,6 +497,103 @@ describe Injectable do
     end
   end
 
+  context 'with unknown arguments' do
+    subject(:service) do
+      Class.new do
+        include Injectable
+
+        dependency(:db) { 'real db' }
+        initialize_with :mode, default: 'fast'
+        argument :limit, default: 10
+
+        def call
+          [db, mode, limit]
+        end
+      end
+    end
+
+    it 'rejects a misspelled argument in .call' do
+      expect { service.call(limt: 5) }.to raise_error ArgumentError, 'unknown keywords: limt'
+    end
+
+    it 'rejects a misspelled argument in #call' do
+      expect { service.new.call(limt: 5) }.to raise_error ArgumentError, 'unknown keywords: limt'
+    end
+
+    it 'rejects misspelled arguments and dependencies in .new' do
+      expect { service.new(mod: 'slow', dbb: 'fake') }.to raise_error ArgumentError, 'unknown keywords: mod,dbb'
+    end
+
+    it 'rejects #call arguments passed to .new' do
+      expect { service.new(limit: 5) }.to raise_error ArgumentError, 'unknown keywords: limit'
+    end
+
+    it 'accepts everything that was declared' do
+      expect(service.new(db: 'fake db', mode: 'slow').call(limit: 5)).to eq ['fake db', 'slow', 5]
+    end
+
+    it 'rejects string keys, since they would be ignored' do
+      expect { service.call('limit' => 5) }.to raise_error ArgumentError, 'unknown keywords: limit'
+    end
+
+    context 'with a hash with indifferent access, like the one in Rails' do
+      let(:indifferent_hash) do
+        Class.new(Hash) do
+          def key?(key)
+            super(key.to_s)
+          end
+
+          def fetch(key, ...)
+            super(key.to_s, ...)
+          end
+        end
+      end
+
+      it 'accepts declared arguments' do
+        expect(service.call(indifferent_hash.new.merge!('limit' => 5))).to eq ['real db', 'fast', 5]
+      end
+
+      it 'rejects any other argument' do
+        expect { service.call(indifferent_hash.new.merge!('limt' => 5)) }
+          .to raise_error ArgumentError, 'unknown keywords: limt'
+      end
+    end
+
+    it 'rejects undeclared dependencies coming from depends_on' do
+      stub_const('Undeclared', Class.new { include Injectable })
+      service.dependency(:undeclared, depends_on: :db)
+
+      expect { service.new.undeclared }.to raise_error ArgumentError, 'unknown keywords: db'
+    end
+
+    it 'accepts arguments inherited from the parent' do
+      expect(Class.new(service).new(db: 'fake db', mode: 'slow').call(limit: 5)).to eq ['fake db', 'slow', 5]
+    end
+
+    context 'with a subclass that declares its own arguments' do
+      let(:child) do
+        Class.new(service) do
+          initialize_with :retries, default: 0
+          argument :offset, default: 0
+        end
+      end
+
+      it 'accepts both the inherited and its own' do
+        expect(child.new(mode: 'slow', retries: 3).call(limit: 5, offset: 20)).to eq ['real db', 'slow', 5]
+      end
+
+      it 'rejects any other argument' do
+        expect { child.call(limit: 5, ofset: 20) }.to raise_error ArgumentError, 'unknown keywords: ofset'
+      end
+
+      it "doesn't make the parent accept them" do
+        child
+
+        expect { service.call(offset: 20) }.to raise_error ArgumentError, 'unknown keywords: offset'
+      end
+    end
+  end
+
   context 'with class inheritance' do
     let(:parent) do
       Class.new do

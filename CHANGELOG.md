@@ -1,5 +1,9 @@
 # Unreleased
 
+* breaking changes
+  * `.new` and `#call` raise an `ArgumentError` when given arguments that weren't declared, instead of ignoring them.
+    This includes what an `Injectable` dependency gets through `:depends_on` and `:with`: it has to declare all of it
+
 ## 3.0.4 - 2026-12-26
 
 * Upgrades Ruby to 4.1
