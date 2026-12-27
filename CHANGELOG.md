@@ -1,5 +1,8 @@
 # Unreleased
 
+* enhancements
+  * Optional type checks for arguments and returned values with [LowType](https://github.com/low-rb/lowtype), after `require 'injectable/types'`
+
 ## 3.0.4 - 2026-12-26
 
 * Upgrades Ruby to 4.1

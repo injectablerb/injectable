@@ -4,7 +4,8 @@ module Injectable
       base.class_eval do
         simple_class_attribute :dependencies,
                                :call_arguments,
-                               :initialize_arguments
+                               :initialize_arguments,
+                               :injectable_return_type
 
         self.dependencies = DependenciesGraph.new(namespace: base)
         self.initialize_arguments = {}
@@ -132,14 +133,24 @@ module Injectable
     #     # => def call(team_id: 1)
     #     # =>   @team_id = team_id
     #     # => end
-    def argument(name, options = {})
-      call_arguments[name] = options
+    # @example with types, after `require 'injectable/types'`
+    #   argument :player_id, Integer
+    #   argument :team_id, Integer | 1
+    def argument(name, type = nil, options = {})
+      call_arguments[name] = TypeDeclaration.argument_options(name, type, options)
       attr_accessor name
     end
 
-    def initialize_with(name, options = {})
-      initialize_arguments[name] = options
+    def initialize_with(name, type = nil, options = {})
+      initialize_arguments[name] = TypeDeclaration.argument_options(name, type, options)
       attr_accessor name
+    end
+
+    # Declare the type of the value returned by `#call`
+    # @example after `require 'injectable/types'`
+    #   returns Player | nil
+    def returns(type)
+      self.injectable_return_type = TypeDeclaration.returned_value(type)
     end
 
     # Get the #initialize arguments declared with '.initialize_with' with no default

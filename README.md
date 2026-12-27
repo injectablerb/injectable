@@ -332,6 +332,51 @@ argument :browser, default: 'Unknown'
 
 If you don't pass the `:default` option the argument will be required.
 
+## Type checks
+
+You can give arguments and returned values a type, using the syntax of [LowType](https://github.com/low-rb/lowtype). This is **optional**: `Injectable` doesn't depend on it.
+
+Add it to your Gemfile, and require `injectable/types` once, before your services load:
+
+```rb
+gem 'lowtype', '~> 1.7'
+```
+
+```rb
+require 'injectable/types'
+
+class FindPlayers
+  include Injectable
+  using LowType::Syntax # only needed for Array[...] and Hash[...]
+
+  initialize_with :debug, Low::Types::Boolean | false
+
+  argument :team, Team                # required
+  argument :limit, Integer | 10       # 10 by default
+  argument :name, String | Regexp | nil # nil by default
+  argument :ids, Array[Integer] | nil
+
+  returns Array[Player]
+
+  def call
+    # ...
+  end
+end
+```
+
+```rb
+FindPlayers.call(team: team, limit: '5')
+# Injectable::ArgumentTypeError: argument limit must be Integer, got String
+FindPlayers.call(team: team, ids: [1, 'b'])
+# Injectable::ArgumentTypeError: argument ids[1] must be Integer, got String
+```
+
+- `ArgumentTypeError` is an `ArgumentError`. A wrong returned value raises `Injectable::ReturnTypeError`, which is a `TypeError`.
+- The default can go in the type, at the end, or in `:default`, and it's checked when the class loads. It's only used when the argument is omitted: passing `nil` is an error unless `nil` is one of the types.
+- To accept `nil` but default to something else, use both: `argument :limit, Integer | nil, default: 10`. LowType keeps only the last default, so `Integer | nil | 10` doesn't accept `nil`.
+- A module works as a type on its own (`argument :list, Enumerable`), but not next to `|`. The same goes for an `Array[...]` of a module, and a `Hash[...]` of anything other than plain classes, like `Hash[String => Integer | nil]`.
+- `LowType.config.type_checking = false` turns the checks off, in production for example.
+- Requiring `injectable/types` makes LowType define `|` on every class.
 
 ## Development
 

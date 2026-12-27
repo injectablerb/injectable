@@ -15,7 +15,9 @@ module Injectable
       check_call_definition!
       check_missing_arguments!(self.class.required_call_arguments, args)
       variables_for!(self.class.call_arguments, args)
-      super()
+      result = super()
+      self.class.injectable_return_type&.check!(result)
+      result
     end
 
     private
@@ -37,6 +39,7 @@ module Injectable
 
     def variables_for!(subject, args)
       subject.each do |arg, options|
+        options[:type_check]&.check!(args[arg]) if args.key?(arg)
         instance_variable_set("@#{arg}", args.fetch(arg) { options[:default] })
       end
     end

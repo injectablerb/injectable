@@ -497,6 +497,41 @@ describe Injectable do
     end
   end
 
+  context 'when returning a BasicObject' do
+    let(:result) { BasicObject.new }
+
+    it 'returns it untouched' do
+      value = result
+      service = Class.new do
+        include Injectable
+
+        define_method(:call) { value }
+      end
+
+      expect(value.equal?(service.call)).to be true
+    end
+  end
+
+  context 'when the service has its own .return_type' do
+    subject do
+      Class.new do
+        include Injectable
+
+        def self.return_type
+          :json
+        end
+
+        def call
+          'result'
+        end
+      end
+    end
+
+    it 'leaves it alone' do
+      expect(subject.call).to eq 'result'
+    end
+  end
+
   context 'with class inheritance' do
     let(:parent) do
       Class.new do

@@ -11,10 +11,20 @@ GEM
       reline (>= 0.6.0)
     coderay (1.1.3)
     diff-lcs (1.6.2)
+    dirload (0.7.5)
+      lowkey (~> 0.7, >= 0.7.7)
+    expressions (0.4.0)
     io-console (0.9.6)
     json (3.3.2)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
+    lowkey (0.7.7)
+      prism
+    lowtype (1.7.3)
+      dirload
+      expressions (~> 0.1)
+      lowkey (>= 0.7.1)
+      trees (>= 0.4)
     method_source (1.1.0)
     parallel (2.3.0)
     parser (3.3.14.0)
@@ -71,6 +81,7 @@ GEM
     simplecov-json (0.2.3)
       json
       simplecov
+    trees (0.5.0)
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
@@ -82,6 +93,7 @@ PLATFORMS
 DEPENDENCIES
   bundler (~> 4.1)
   injectable!
+  lowtype (~> 1.7)
   pry-byebug (~> 3.12)
   rake (~> 13.4)
   rspec (~> 3.13)
@@ -96,11 +108,15 @@ CHECKSUMS
   byebug (13.0.0) sha256=d2263efe751941ca520fa29744b71972d39cbc41839496706f5d9b22e92ae05d
   coderay (1.1.3) sha256=dc530018a4684512f8f38143cd2a096c9f02a1fc2459edcfe534787a7fc77d4b
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
+  dirload (0.7.5) sha256=2703906aaf2b91d432b9334c14125d1defd6bb22c7aaf6d4ac3fc908c4fb7702
+  expressions (0.4.0) sha256=83470229d23c091c1d054b45b0cc850cf913d9daf92abc1de4f4cc5d4b4c7aef
   injectable (3.0.4)
   io-console (0.9.6) sha256=1df4aee1622ab6666cd0a5ae5ad9ccc77bddd32d6c3a325fa452011ef1e4b9c1
   json (3.3.2) sha256=c0bb984ea82012f44b89384d10769b0898030c1068acc5f1cd1b4f2d7ff17759
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
+  lowkey (0.7.7) sha256=ea3daa323c11382214034a5e18a2a8148b6997fcdd1b4aa9435c53a5add1a34e
+  lowtype (1.7.3) sha256=dbc4cb057347d2c58d70fb56b5d8296216754924ed81b41f4063717a8687ee30
   method_source (1.1.0) sha256=181301c9c45b731b4769bc81e8860e72f9161ad7d66dd99103c9ab84f560f5c5
   parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
@@ -123,6 +139,7 @@ CHECKSUMS
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
   simplecov (1.3.3) sha256=a24750402d426b580bcc84f65058b2e290bbc230b90122dbadc685af81a3a427
   simplecov-json (0.2.3) sha256=c63823b5dfc95c85ff4cb94251765f08a166bdd68098f259368cbfe738e281f7
+  trees (0.5.0) sha256=7490738f79541e342d02a78446044a90d3e643f02a678d317720fcbef961ebf3
   unicode-display_width (3.3.0) sha256=4b7aa66a4b11db50f6f7e98411215cd0dd10eaecb665d36eec5bcacb3fa0b613
   unicode-emoji (4.3.0) sha256=11c02fa73290378c066bb0562cd4c87d8e1b706fbbe0059ca12746a4244de8ce
 
