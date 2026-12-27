@@ -531,7 +531,88 @@ describe Injectable do
     context 'adding dependencies to child classes' do
       subject { parent.dependencies.names }
 
-      it { is_expected.not_to include :child_dep }
+      before { child }
+
+      it { is_expected.to eq [:parent_dep] }
+    end
+
+    context 'when a child redefines a parent dependency' do
+      let(:redefining_child) do
+        Class.new(parent) do
+          dependency(:parent_dep) { 'this comes from the child' }
+        end
+      end
+
+      before { redefining_child }
+
+      it 'uses the new dependency in the child' do
+        expect(redefining_child.call(parent_arg: 'arg')).to eq 'Returning this comes from the child and arg'
+      end
+
+      it 'does not affect the parent' do
+        expect(parent.call(parent_arg: 'arg')).to eq 'Returning this comes from parent and arg'
+      end
+
+      it 'does not affect its siblings' do
+        expect(Class.new(parent).call(parent_arg: 'arg')).to eq 'Returning this comes from parent and arg'
+      end
+    end
+
+    context 'when the parent declares a dependency after the child exists' do
+      before do
+        child
+        parent.dependency(:late_dep) { 'late' }
+      end
+
+      it 'is available in the child' do
+        expect(child.new.late_dep).to eq 'late'
+      end
+
+      it 'does not replace one the child already has' do
+        parent.dependency(:child_dep) { 'from the parent' }
+
+        expect(child.new.child_dep).to eq 'this is a child dep'
+      end
+    end
+
+    context 'when a child redefines a dependency that others depend on' do
+      let(:parent) do
+        Class.new do
+          include Injectable
+
+          dependency(:name) { 'parent' }
+          dependency(:greeting, depends_on: :name) { |name:| "hello #{name}" }
+
+          def call
+            greeting
+          end
+        end
+      end
+      let(:child) { Class.new(parent) { dependency(:name) { 'child' } } }
+
+      it 'only changes them in the child' do
+        expect([child.call, parent.call]).to eq ['hello child', 'hello parent']
+      end
+    end
+
+    context 'when an ancestor defines its own inherited hook' do
+      let(:tracked) { [] }
+      let(:tracker) do
+        list = tracked
+        Class.new do
+          define_singleton_method(:inherited) do |subclass|
+            super(subclass)
+            list << subclass
+          end
+        end
+      end
+      let(:service) { Class.new(tracker) { include Injectable } }
+
+      it 'still runs the hook for subclasses of the service' do
+        subclass = Class.new(service)
+
+        expect(tracked).to include subclass
+      end
     end
 
     context 'with a sibling class' do

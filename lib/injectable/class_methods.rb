@@ -18,6 +18,8 @@ module Injectable
         self.initialize_arguments = initialize_arguments.dup
         self.call_arguments = call_arguments.dup
       end
+
+      super
     end
 
     # Blatantly stolen from rails' ActiveSupport.
