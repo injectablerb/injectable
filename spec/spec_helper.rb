@@ -1,4 +1,8 @@
-require 'simplecov' if ENV['COVERAGE'] == 'true'
+if ENV['COVERAGE'] == 'true'
+  require 'simplecov'
+  SimpleCov.start
+end
+
 require 'bundler/setup'
 require 'injectable'
 
